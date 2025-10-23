@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Summary App</title>
+</head>
+<body>
+    <h1>Search & Summarize</h1>
+
+    <form action="/" method="POST">
+        <input type="text" name="topic" placeholder="Enter topic..." required>
+        <input type="submit" value="Search">
+    </form>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    {% if urls_found %}
+        <h2>Top URLs:</h2>
+        <ul>
+        {% for url in urls_found %}
+            <li><a href="{{ url }}" target="_blank">{{ url }}</a></li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if summary %}
+        <h2>Summary:</h2>
+        <ol>
+        {% for sentence in summary %}
+            <li>{{ sentence }}</li>
+        {% endfor %}
+        </ol>
+    {% endif %}
+</body>
+</html>
